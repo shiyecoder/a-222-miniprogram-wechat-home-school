@@ -1,0 +1,32 @@
+<!-- pages/counselor/student/index.wxml -->
+<view class="student-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索学生姓名或学号" value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 学生列表 -->
+  <view class="student-list" wx:if="{{studentList.length > 0}}">
+    <view class="student-item" wx:for="{{studentList}}" wx:key="id" bindtap="viewDetail" data-student="{{item}}">
+      <view class="student-avatar">
+        <text>{{item.realName[0] || '学'}}</text>
+      </view>
+      <view class="student-info">
+        <text class="student-name">{{item.realName}}</text>
+        <text class="student-detail">{{item.username}} · {{item.className || '未分班'}}</text>
+      </view>
+      <view class="student-actions" catchtap="contactStudent" data-student="{{item}}">
+        <text class="action-icon">📞</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">暂无学生数据</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

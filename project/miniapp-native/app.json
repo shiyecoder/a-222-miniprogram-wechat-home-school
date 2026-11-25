@@ -1,0 +1,73 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/register/index",
+    "pages/index/index",
+    "pages/activity/index",
+    "pages/activity/detail",
+    "pages/activity/my",
+    "pages/notice/index",
+    "pages/notice/detail",
+    "pages/mine/index",
+    "pages/leave/index",
+    "pages/credit/index",
+    "pages/profile/index",
+    "pages/setting/index",
+    "pages/student/leave/index",
+    "pages/student/course/index",
+    "pages/student/schedule/index",
+    "pages/student/score/index",
+    "pages/student/exam/index",
+    "pages/student/credit/index",
+    "pages/parent/attendance/index",
+    "pages/parent/leave/index",
+    "pages/parent/score/index",
+    "pages/parent/contact/index",
+    "pages/parent/warning/index",
+    "pages/teacher/attendance/index",
+    "pages/teacher/score/index",
+    "pages/teacher/stats/index",
+    "pages/counselor/leave/index",
+    "pages/counselor/student/index",
+    "pages/counselor/contact/index",
+    "pages/counselor/notice/index",
+    "pages/message/index",
+    "pages/admin/activity/index",
+    "pages/admin/notice/index",
+    "pages/community/activity/index",
+    "pages/community/manage/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a5fb4",
+    "navigationBarTitleText": "家校社管理系统",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#1a5fb4",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/activity/index",
+        "text": "活动"
+      },
+      {
+        "pagePath": "pages/notice/index",
+        "text": "通知"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

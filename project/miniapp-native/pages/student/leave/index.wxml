@@ -1,0 +1,87 @@
+<!-- pages/student/leave/index.wxml -->
+<view class="leave-container">
+  <!-- 申请按钮 -->
+  <view class="apply-btn" bindtap="showApply">
+    <text>+ 申请请假</text>
+  </view>
+
+  <!-- 请假列表 -->
+  <view class="leave-list" wx:if="{{leaveList.length > 0}}">
+    <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+      <view class="leave-header">
+        <text class="leave-type">{{item.typeName}}</text>
+        <text class="leave-status status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="leave-date">
+        <text>{{item.startDate}} - {{item.endDate}}</text>
+      </view>
+      <view class="leave-reason">{{item.reason}}</view>
+      <!-- 审批进度 -->
+      <view class="approval-flow" wx:if="{{item.status > 0}}">
+        <view class="flow-step done">
+          <text class="flow-dot">✓</text>
+          <text class="flow-text">已提交</text>
+        </view>
+        <view class="flow-line {{item.status >= 1 ? 'done' : ''}}"></view>
+        <view class="flow-step {{item.status >= 1 ? (item.status === 3 && !item.counselorOpinion ? 'rejected' : 'done') : ''}}">
+          <text class="flow-dot">{{item.status >= 1 ? (item.status === 3 && !item.counselorOpinion ? '✗' : '✓') : '○'}}</text>
+          <text class="flow-text">家长</text>
+        </view>
+        <view class="flow-line {{item.status >= 2 ? 'done' : ''}}"></view>
+        <view class="flow-step {{item.status >= 2 ? 'done' : item.status === 3 && item.counselorOpinion ? 'rejected' : ''}}">
+          <text class="flow-dot">{{item.status >= 2 ? '✓' : item.status === 3 && item.counselorOpinion ? '✗' : '○'}}</text>
+          <text class="flow-text">辅导员</text>
+        </view>
+      </view>
+      <view class="leave-action" wx:if="{{item.status === 0}}">
+        <text class="cancel-btn" bindtap="cancelLeave" data-id="{{item.id}}">取消申请</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无请假记录</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && leaveList.length > 0}}">没有更多了</view>
+
+  <!-- 申请弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal"></view>
+  <view class="modal-content" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">申请请假</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">请假类型</text>
+      <picker mode="selector" range="{{leaveTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">{{leaveTypes[typeIndex]}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker-value">{{startDate}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">结束日期</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="picker-value">{{endDate}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">请假原因</text>
+      <textarea class="form-textarea" placeholder="请输入请假原因" value="{{reason}}" bindinput="onReasonInput"></textarea>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitLeave" loading="{{loading}}">提交申请</button>
+  </view>
+</view>

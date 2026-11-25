@@ -1,0 +1,51 @@
+<!-- pages/student/score/index.wxml -->
+<view class="score-container">
+  <!-- 学期选择 -->
+  <view class="semester-picker">
+    <picker mode="selector" range="{{semesters}}" value="{{semesterIndex}}" bindchange="onSemesterChange">
+      <view class="picker-btn">
+        <text>{{semesters[semesterIndex]}}</text>
+        <text class="arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 成绩汇总 -->
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-value">{{summary.totalCredits}}</text>
+      <text class="summary-label">已修学分</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">{{summary.avgGpa}}</text>
+      <text class="summary-label">平均绩点</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-value">{{summary.passRate}}%</text>
+      <text class="summary-label">及格率</text>
+    </view>
+  </view>
+
+  <!-- 成绩列表 -->
+  <view class="score-list" wx:if="{{scoreList.length > 0}}">
+    <view class="score-item" wx:for="{{scoreList}}" wx:key="id" bindtap="onScoreTap" data-score="{{item}}">
+      <view class="score-left">
+        <text class="course-name">{{item.courseName || '未知课程'}}</text>
+        <text class="course-info">{{item.credit || 0}}学分</text>
+      </view>
+      <view class="score-right">
+        <text class="total-score {{item.totalScore >= 60 ? 'pass' : 'fail'}}">{{item.totalScore || '-'}}</text>
+        <text class="gpa">绩点 {{item.gpa || '-'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无成绩数据</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

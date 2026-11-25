@@ -1,0 +1,52 @@
+<view class="leave-container">
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="flow-tip" wx:if="{{currentTab === 0}}">
+    <text>审批流程：学生提交 → 家长审批 → 辅导员审批</text>
+  </view>
+
+  <view class="leave-list" wx:if="{{leaveList.length > 0}}">
+    <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+      <view class="leave-header">
+        <text class="student-name">{{item.studentName || '学生'}}</text>
+        <text class="leave-status status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="leave-type">{{item.typeName}}</view>
+      <view class="leave-date">{{item.startDate}} - {{item.endDate}}</view>
+      <view class="leave-reason">{{item.reason}}</view>
+      <view class="leave-time">提交时间：{{item.createDate}}</view>
+
+      <!-- 显示审批意见 -->
+      <view class="opinion-section" wx:if="{{item.parentOpinion}}">
+        <text class="opinion-label">家长意见：</text>
+        <text class="opinion-text">{{item.parentOpinion}}</text>
+      </view>
+      <view class="opinion-section" wx:if="{{item.counselorOpinion}}">
+        <text class="opinion-label">辅导员意见：</text>
+        <text class="opinion-text">{{item.counselorOpinion}}</text>
+      </view>
+      
+      <view class="leave-actions" wx:if="{{item.status === 0}}">
+        <button class="reject-btn" bindtap="reject" data-id="{{item.id}}">拒绝</button>
+        <button class="approve-btn" bindtap="approve" data-id="{{item.id}}">同意</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">{{currentTab === 0 ? '暂无待审批请假' : currentTab === 1 ? '暂无审批中的请假' : '暂无已完成记录'}}</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

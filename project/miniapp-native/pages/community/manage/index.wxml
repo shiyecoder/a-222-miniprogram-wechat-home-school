@@ -1,0 +1,49 @@
+<view class="page-container">
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === index ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >{{item}}</view>
+  </view>
+
+  <view class="list" wx:if="{{activityList.length > 0}}">
+    <view class="card" wx:for="{{activityList}}" wx:key="id" bindtap="viewDetail" data-item="{{item}}">
+      <view class="card-header">
+        <text class="card-title">{{item.activityName}}</text>
+        <text class="status-tag status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="card-meta">
+        <text class="meta-item">{{item.shortDate}} 至 {{item.endDate}}</text>
+      </view>
+      <view class="card-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{item.signupCount}}</text>
+          <text class="stat-label">已报名</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{item.maxVolunteers || '不限'}}</text>
+          <text class="stat-label">招募人数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{item.creditHours || 0}}</text>
+          <text class="stat-label">学时</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <text class="action-status" wx:if="{{item.status === 1}}" catchtap="changeStatus" data-id="{{item.id}}" data-status="{{item.status}}">开始活动</text>
+        <text class="action-status" wx:elif="{{item.status === 2}}" catchtap="changeStatus" data-id="{{item.id}}" data-status="{{item.status}}">结束活动</text>
+        <text class="action-delete" catchtap="deleteActivity" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无{{tabs[currentTab]}}活动</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

@@ -1,0 +1,119 @@
+/* pages/student/schedule/index.wxss */
+
+.schedule-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.semester-info {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+  padding: 30rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.schedule-header {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.time-col {
+  width: 100rpx;
+  flex-shrink: 0;
+}
+
+.day-col {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.schedule-body {
+  background: #fff;
+}
+
+.schedule-row {
+  display: flex;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.time-cell {
+  width: 100rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #999;
+  background: #fafafa;
+  padding: 10rpx 0;
+}
+
+.course-cell {
+  flex: 1;
+  min-height: 140rpx;
+  border-right: 1rpx solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 5rpx;
+}
+
+.course-cell:last-child {
+  border-right: none;
+}
+
+.course-cell.has-course {
+  background: linear-gradient(135deg, #e8f4fd 0%, #d4e8f9 100%);
+}
+
+.course-name {
+  font-size: 22rpx;
+  color: #1a5fb4;
+  font-weight: 500;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.course-room {
+  font-size: 18rpx;
+  color: #666;
+  margin-top: 6rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.empty-tip text {
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.empty-tip text:first-child {
+  font-size: 80rpx;
+}
+
+.empty-tip text:last-child {
+  font-size: 28rpx;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

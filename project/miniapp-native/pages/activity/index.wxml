@@ -1,0 +1,65 @@
+<!-- pages/activity/index.wxml -->
+<view class="activity-container">
+  <!-- Tab栏 -->
+  <view class="tabs-wrapper">
+    <view class="tab-bar">
+      <view 
+        class="tab-item {{currentTab === index ? 'active' : ''}}" 
+        wx:for="{{tabs}}" 
+        wx:key="index"
+        data-index="{{index}}"
+        bindtap="switchTab"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list" wx:if="{{activityList.length > 0}}">
+    <view class="activity-item" wx:for="{{activityList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="activity-cover {{item.coverImage ? '' : 'placeholder'}}">
+        <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill"></image>
+        <text wx:else class="cover-placeholder">🎪</text>
+      </view>
+      <view class="activity-content">
+        <view class="activity-header">
+          <text class="activity-type">{{item.typeName}}</text>
+          <text class="activity-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <text class="activity-title">{{item.title}}</text>
+        <view class="activity-info">
+          <view class="info-item">
+            <text>📅</text>
+            <text>{{item.shortDate}}</text>
+          </view>
+          <view class="info-item">
+            <text>📍</text>
+            <text>{{item.location || '待定'}}</text>
+          </view>
+        </view>
+        <view class="activity-footer">
+          <text class="activity-credit" wx:if="{{item.creditHours > 0}}">+{{item.creditHours}}学时</text>
+          <view class="activity-count">
+            <text>👥</text>
+            <text>{{item.currentParticipants || 0}}/{{item.maxParticipants || '不限'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无活动</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-more" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  <view class="no-more" wx:if="{{!hasMore && activityList.length > 0}}">
+    <text>— 没有更多了 —</text>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+<view class="stats-container">
+  <!-- 课程选择 -->
+  <view class="course-picker">
+    <picker mode="selector" range="{{courses}}" range-key="courseName" value="{{courseIndex}}" bindchange="onCourseChange">
+      <view class="picker-btn">
+        <text class="picker-label">课程：</text>
+        <text>{{courseIndex >= 0 ? courses[courseIndex].courseName : '请选择课程'}} ›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+
+  <block wx:elif="{{stats}}">
+    <!-- 总体统计 -->
+    <view class="overview-card">
+      <view class="overview-title">课程考勤概况</view>
+      <view class="overview-grid">
+        <view class="overview-item">
+          <text class="overview-value">{{stats.total}}</text>
+          <text class="overview-label">总记录</text>
+        </view>
+        <view class="overview-item">
+          <text class="overview-value good">{{stats.attendanceRate}}%</text>
+          <text class="overview-label">签到率</text>
+        </view>
+        <view class="overview-item">
+          <text class="overview-value {{stats.absentRate > 10 ? 'bad' : ''}}">{{stats.absentRate}}%</text>
+          <text class="overview-label">旷到率</text>
+        </view>
+      </view>
+      <view class="overview-detail">
+        <text>出勤 {{stats.normalCount}} 次</text>
+        <text>迟到 {{stats.lateCount}} 次</text>
+        <text>旷课 {{stats.absentCount}} 次</text>
+      </view>
+    </view>
+
+    <!-- 学生明细 -->
+    <view class="student-section" wx:if="{{stats.studentStats.length > 0}}">
+      <view class="section-title">学生考勤明细</view>
+      <view class="student-list">
+        <view class="student-item" wx:for="{{stats.studentStats}}" wx:key="studentId">
+          <view class="student-info">
+            <text class="student-name">{{item.studentName}}</text>
+            <text class="student-no">{{item.studentNo}}</text>
+          </view>
+          <view class="student-rates">
+            <view class="rate-tag good-tag">签到 {{item.attendanceRate}}%</view>
+            <view class="rate-tag {{item.absentRate > 10 ? 'bad-tag' : 'normal-tag'}}">旷课 {{item.absentRate}}%</view>
+          </view>
+          <view class="student-counts">
+            <text>出勤{{item.normalCount}}/{{item.total}}</text>
+            <text wx:if="{{item.absentCount > 0}}" class="absent-text">旷课{{item.absentCount}}次</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:elif="{{!loading}}">
+      <text>暂无考勤记录</text>
+    </view>
+  </block>
+</view>

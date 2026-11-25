@@ -1,0 +1,118 @@
+/* pages/counselor/student/index.wxss */
+
+.student-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.search-bar {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  background: #f5f7fa;
+  border-radius: 36rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+  font-size: 28rpx;
+  padding: 0 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 36rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn::after {
+  border: none;
+}
+
+.student-list {
+  padding: 20rpx 30rpx;
+}
+
+.student-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.student-avatar {
+  width: 90rpx;
+  height: 90rpx;
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-right: 24rpx;
+}
+
+.student-info {
+  flex: 1;
+}
+
+.student-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.student-detail {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.student-actions {
+  padding: 16rpx;
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 150rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

@@ -1,0 +1,53 @@
+<!-- pages/teacher/attendance/index.wxml -->
+<view class="attendance-container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <picker mode="selector" range="{{courses}}" range-key="courseName" bindchange="onCourseChange">
+      <view class="filter-item">
+        <text class="filter-label">课程</text>
+        <text class="filter-value">{{selectedCourse.courseName || '选择课程'}} ▼</text>
+      </view>
+    </picker>
+    <picker mode="date" value="{{attendanceDate}}" bindchange="onDateChange">
+      <view class="filter-item">
+        <text class="filter-label">日期</text>
+        <text class="filter-value">{{attendanceDate}} ▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 学生列表 -->
+  <view class="student-list" wx:if="{{attendanceList.length > 0}}">
+    <view class="student-item" wx:for="{{attendanceList}}" wx:key="id">
+      <view class="student-info">
+        <text class="student-name">{{item.studentName || '学生'}}</text>
+        <text class="student-no">{{item.studentNo || ''}}</text>
+      </view>
+      <picker 
+        mode="selector" 
+        range="{{statusOptions}}" 
+        value="{{(item.status || 1) - 1}}"
+        data-student-id="{{item.studentId}}"
+        data-index="{{index}}"
+        bindchange="onStatusChange"
+      >
+        <view class="status-picker status-{{item.status || 1}}">
+          {{statusOptions[(item.status || 1) - 1]}} ▼
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无考勤记录</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-wrapper" wx:if="{{attendanceList.length > 0}}">
+    <button class="submit-btn" bindtap="submitAttendance">提交考勤</button>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

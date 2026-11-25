@@ -1,0 +1,94 @@
+<!-- pages/index/index.wxml -->
+<view class="index-container">
+  <!-- 顶部用户信息 -->
+  <view class="header-section">
+    <view class="header-content">
+      <view class="user-greeting">
+        <text class="greeting-text">{{greeting}}</text>
+        <text class="user-name">{{userName}}</text>
+      </view>
+      <view class="notification-icon" bindtap="goNotice">
+        <text>🔔</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 - 根据角色动态显示 -->
+  <view class="quick-entry">
+    <view 
+      class="entry-item" 
+      wx:for="{{quickMenus}}" 
+      wx:key="text"
+      data-path="{{item.path}}"
+      bindtap="handleMenuTap"
+    >
+      <view class="entry-icon-wrapper {{item.color}}">
+        <text class="entry-icon">{{item.icon}}</text>
+      </view>
+      <text class="entry-text">{{item.text}}</text>
+    </view>
+  </view>
+
+  <!-- 最新通知 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <text class="section-icon">📌</text>
+        <text class="section-title">最新通知</text>
+      </view>
+      <view class="section-more" bindtap="goNotice">
+        <text>查看更多</text>
+        <text>›</text>
+      </view>
+    </view>
+    <view class="notice-list" wx:if="{{noticeList.length > 0}}">
+      <view class="notice-item" wx:for="{{noticeList}}" wx:key="id" bindtap="goNoticeDetail" data-id="{{item.id}}">
+        <view class="notice-tag tag-type-{{item.noticeType}}">{{item.typeName}}</view>
+        <view class="notice-content">
+          <text class="notice-title">{{item.title}}</text>
+          <text class="notice-time">{{item.shortDate}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      <text>📭</text>
+      <text>暂无通知</text>
+    </view>
+  </view>
+
+  <!-- 热门活动 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-title-wrapper">
+        <text class="section-icon">🎯</text>
+        <text class="section-title">热门活动</text>
+      </view>
+      <view class="section-more" bindtap="goActivity">
+        <text>查看更多</text>
+        <text>›</text>
+      </view>
+    </view>
+    <scroll-view scroll-x class="activity-scroll" wx:if="{{activityList.length > 0}}">
+      <view class="activity-card" wx:for="{{activityList}}" wx:key="id" bindtap="goActivityDetail" data-id="{{item.id}}">
+        <view class="activity-cover {{item.coverImage ? '' : 'placeholder'}}">
+          <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill"></image>
+          <text wx:else class="cover-placeholder">🎪</text>
+          <view class="activity-badge" wx:if="{{item.creditHours > 0}}">{{item.creditHours}}学时</view>
+        </view>
+        <view class="activity-info">
+          <text class="activity-title">{{item.title}}</text>
+          <view class="activity-meta">
+            <view class="activity-time">
+              <text>📅</text>
+              <text>{{item.shortDate}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="empty-tip" wx:else>
+      <text>📭</text>
+      <text>暂无活动</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,135 @@
+/* pages/student/score/index.wxss */
+
+.score-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 20rpx 30rpx;
+}
+
+.semester-picker {
+  margin-bottom: 20rpx;
+}
+
+.picker-btn {
+  background: #fff;
+  padding: 24rpx 30rpx;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.summary-card {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.summary-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.score-list {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.score-item:last-child {
+  border-bottom: none;
+}
+
+.score-left {
+  flex: 1;
+}
+
+.course-name {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.course-info {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.score-right {
+  text-align: right;
+}
+
+.total-score {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.total-score.pass {
+  color: #27ae60;
+}
+
+.total-score.fail {
+  color: #e74c3c;
+}
+
+.gpa {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 150rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

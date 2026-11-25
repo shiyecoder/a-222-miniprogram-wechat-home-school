@@ -1,0 +1,65 @@
+<!-- pages/parent/contact/index.wxml -->
+<view class="contact-container">
+  <!-- 学生选择 -->
+  <view class="child-picker" wx:if="{{children.length > 0}}">
+    <picker mode="selector" range="{{children}}" range-key="realName" bindchange="onChildChange">
+      <view class="picker-content">
+        <text class="picker-label">当前学生</text>
+        <text class="picker-value">{{selectedChild.realName || '请选择'}} ▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 辅导员信息 -->
+  <view class="counselor-card" wx:if="{{counselor}}">
+    <view class="counselor-avatar">
+      <text>{{counselor.name[0] || '师'}}</text>
+    </view>
+    <view class="counselor-info">
+      <text class="counselor-name">{{counselor.name}}</text>
+      <text class="counselor-title">辅导员</text>
+    </view>
+    <view class="counselor-actions">
+      <view class="action-btn" bindtap="callCounselor">
+        <text>📞</text>
+        <text>电话</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view class="message-item {{item.isMine ? 'mine' : ''}}" wx:for="{{messageList}}" wx:key="id">
+      <view class="message-avatar">
+        <text>{{item.isMine ? '我' : (counselor.name[0] || '师')}}</text>
+      </view>
+      <view class="message-content">
+        <view class="message-bubble">{{item.content}}</view>
+        <text class="message-time">{{item.time}}</text>
+      </view>
+    </view>
+    
+    <view class="empty-messages" wx:if="{{!loading && messageList.length === 0}}">
+      <text>暂无消息记录</text>
+    </view>
+  </view>
+
+  <!-- 输入框 -->
+  <view class="input-bar">
+    <input 
+      class="message-input" 
+      placeholder="输入消息..." 
+      value="{{inputMessage}}" 
+      bindinput="onMessageInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <button class="send-btn" bindtap="sendMessage">发送</button>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{children.length === 0 && !loading}}">
+    <text class="empty-icon">👨‍👩‍👧</text>
+    <text class="empty-text">暂未绑定学生</text>
+  </view>
+</view>

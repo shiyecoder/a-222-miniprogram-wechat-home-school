@@ -1,0 +1,79 @@
+<!-- pages/teacher/score/index.wxml -->
+<view class="score-container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <picker mode="selector" range="{{courses}}" range-key="courseName" bindchange="onCourseChange">
+      <view class="filter-item">
+        <text>{{selectedCourse.courseName || '选择课程'}} ▼</text>
+      </view>
+    </picker>
+    <picker mode="selector" range="{{semesters}}" value="{{semesterIndex}}" bindchange="onSemesterChange">
+      <view class="filter-item">
+        <text>{{semesters[semesterIndex]}} ▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 成绩列表 -->
+  <view class="score-list" wx:if="{{scoreList.length > 0}}">
+    <view class="score-item" wx:for="{{scoreList}}" wx:key="id" bindtap="editScore" data-score="{{item}}">
+      <view class="student-info">
+        <text class="student-name">{{item.studentName || '学生'}}</text>
+        <text class="student-no">{{item.studentNo || ''}}</text>
+      </view>
+      <view class="score-info">
+        <view class="score-detail">
+          <text class="label">平时</text>
+          <text class="value">{{item.regularScore || '-'}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="label">期中</text>
+          <text class="value">{{item.midtermScore || '-'}}</text>
+        </view>
+        <view class="score-detail">
+          <text class="label">期末</text>
+          <text class="value">{{item.finalScore || '-'}}</text>
+        </view>
+        <view class="score-detail total">
+          <text class="label">总分</text>
+          <text class="value {{item.totalScore >= 60 ? 'pass' : 'fail'}}">{{item.totalScore || '-'}}</text>
+        </view>
+      </view>
+      <text class="edit-icon">✏️</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无成绩数据</text>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal"></view>
+  <view class="modal-content" wx:if="{{showModal}}">
+    <view class="modal-header">
+      <text class="modal-title">编辑成绩 - {{editScore.studentName}}</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">平时成绩</text>
+      <input class="form-input" type="digit" placeholder="0-100" value="{{form.regularScore}}" bindinput="onRegularInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">期中成绩</text>
+      <input class="form-input" type="digit" placeholder="0-100" value="{{form.midtermScore}}" bindinput="onMidtermInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">期末成绩</text>
+      <input class="form-input" type="digit" placeholder="0-100" value="{{form.finalScore}}" bindinput="onFinalInput" />
+    </view>
+    
+    <button class="save-btn" bindtap="saveScore" loading="{{loading}}">保存</button>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

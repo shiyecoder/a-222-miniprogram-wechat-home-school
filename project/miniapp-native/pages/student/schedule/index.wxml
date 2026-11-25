@@ -1,0 +1,43 @@
+<!-- pages/student/schedule/index.wxml -->
+<view class="schedule-container">
+  <!-- 学期信息 -->
+  <view class="semester-info">
+    <text>{{semester}} 学期课表</text>
+  </view>
+
+  <!-- 课表头部 -->
+  <view class="schedule-header">
+    <view class="time-col"></view>
+    <view class="day-col" wx:for="{{weekDays}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <!-- 课表内容 -->
+  <view class="schedule-body">
+    <view class="schedule-row" wx:for="{{sections}}" wx:key="*this" wx:for-item="section" wx:for-index="sectionIdx">
+      <view class="time-cell">{{section}}</view>
+      <view 
+        class="course-cell {{scheduleMap[(weekIdx + 1) + '-' + ((sectionIdx * 2) + 1)] ? 'has-course' : ''}}" 
+        wx:for="{{weekDays}}" 
+        wx:key="*this" 
+        wx:for-index="weekIdx"
+        data-weekday="{{weekIdx + 1}}"
+        data-section="{{(sectionIdx * 2) + 1}}"
+        bindtap="onCourseTap"
+      >
+        <block wx:if="{{scheduleMap[(weekIdx + 1) + '-' + ((sectionIdx * 2) + 1)]}}">
+          <text class="course-name">{{scheduleMap[(weekIdx + 1) + '-' + ((sectionIdx * 2) + 1)].courseName}}</text>
+          <text class="course-room">{{scheduleMap[(weekIdx + 1) + '-' + ((sectionIdx * 2) + 1)].classroom}}</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-tip" wx:if="{{!loading && scheduleList.length === 0}}">
+    <text>📅</text>
+    <text>暂无课表数据</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

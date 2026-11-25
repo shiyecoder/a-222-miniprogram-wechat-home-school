@@ -1,0 +1,117 @@
+/* pages/profile/index.wxss */
+
+.profile-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.avatar-section {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  padding: 60rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-text {
+  font-size: 60rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.avatar-edit {
+  margin-top: 16rpx;
+}
+
+.edit-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.form-card {
+  background: #fff;
+  margin: 30rpx;
+  border-radius: 20rpx;
+  overflow: hidden;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-item.disabled {
+  background: #fafafa;
+}
+
+.form-label {
+  width: 160rpx;
+  font-size: 30rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  text-align: right;
+}
+
+.form-value {
+  flex: 1;
+  font-size: 30rpx;
+  color: #999;
+  text-align: right;
+}
+
+.btn-wrapper {
+  padding: 60rpx 30rpx;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+  border-radius: 45rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 32rpx;
+  border: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.save-btn::after {
+  border: none;
+}

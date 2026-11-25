@@ -1,0 +1,67 @@
+<!-- pages/student/exam/index.wxml -->
+<view class="exam-container">
+  <!-- Tab栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 可报名列表 -->
+  <view class="exam-list" wx:if="{{currentTab === 0}}">
+    <view class="exam-item" wx:for="{{examList}}" wx:key="id">
+      <view class="exam-header">
+        <text class="exam-name">{{item.examName}}</text>
+        <text class="exam-type">{{item.examType}}</text>
+      </view>
+      <view class="exam-info">
+        <view class="info-row">
+          <text class="info-label">报名时间</text>
+          <text class="info-value">{{item.signupStartDate}} - {{item.signupEndDate}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">考试时间</text>
+          <text class="info-value">{{item.examDate}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">报名费</text>
+          <text class="info-value fee">¥{{item.fee || 0}}</text>
+        </view>
+      </view>
+      <view class="exam-action">
+        <button class="signup-btn" bindtap="signupExam" data-exam="{{item}}">立即报名</button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && examList.length === 0}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无可报名考试</text>
+    </view>
+  </view>
+
+  <!-- 已报名列表 -->
+  <view class="signup-list" wx:if="{{currentTab === 1}}">
+    <view class="signup-item" wx:for="{{mySignups}}" wx:key="id" bindtap="viewDetail" data-signup="{{item}}">
+      <view class="signup-header">
+        <text class="exam-name">{{item.examName}}</text>
+        <text class="pay-status {{item.payStatus === 1 ? 'paid' : 'unpaid'}}">{{item.payStatusName}}</text>
+      </view>
+      <view class="signup-info">
+        <text>报名时间：{{item.signupDate}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!loading && mySignups.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无报名记录</text>
+    </view>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

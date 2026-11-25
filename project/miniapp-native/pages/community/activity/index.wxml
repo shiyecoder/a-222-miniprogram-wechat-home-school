@@ -1,0 +1,72 @@
+<view class="page-container">
+  <view class="add-btn" bindtap="showAdd"><text>+ 发布志愿活动</text></view>
+
+  <view class="list" wx:if="{{activityList.length > 0}}">
+    <view class="card" wx:for="{{activityList}}" wx:key="id">
+      <view class="card-header">
+        <text class="card-title">{{item.title}}</text>
+        <text class="status-tag status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="card-meta">
+        <text class="date">{{item.shortDate}}</text>
+        <text class="credit" wx:if="{{item.creditHours}}">{{item.creditHours}}学时</text>
+      </view>
+      <view class="card-info" wx:if="{{item.location}}">地点：{{item.location}}</view>
+      <view class="card-desc" wx:if="{{item.content}}">{{item.content}}</view>
+      <view class="card-actions">
+        <text class="action-edit" bindtap="showEdit" data-item="{{item}}">编辑</text>
+        <text class="action-delete" bindtap="deleteActivity" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">🤝</text>
+    <text class="empty-text">暂无志愿活动</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm"></view>
+  <view class="modal-content" wx:if="{{showForm}}">
+    <view class="modal-header">
+      <text class="modal-title">{{isEdit ? '编辑活动' : '发布志愿活动'}}</text>
+      <text class="modal-close" bindtap="hideForm">×</text>
+    </view>
+    <scroll-view scroll-y class="form-scroll">
+      <view class="form-item">
+        <text class="form-label">活动名称</text>
+        <input class="form-input" placeholder="请输入名称" value="{{formData.title}}" bindinput="onInput" data-field="title" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">开始日期</text>
+        <picker mode="date" value="{{formData.startTime}}" bindchange="onDateChange" data-field="startTime">
+          <view class="picker-value">{{formData.startTime}} ›</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">结束日期</text>
+        <picker mode="date" value="{{formData.endTime}}" bindchange="onDateChange" data-field="endTime">
+          <view class="picker-value">{{formData.endTime}} ›</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">活动地点</text>
+        <input class="form-input" placeholder="请输入地点" value="{{formData.location}}" bindinput="onInput" data-field="location" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">志愿者人数</text>
+        <input class="form-input" type="number" placeholder="不填则不限" value="{{formData.maxParticipants}}" bindinput="onInput" data-field="maxParticipants" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">可获学时</text>
+        <input class="form-input" type="digit" placeholder="志愿学时" value="{{formData.creditHours}}" bindinput="onInput" data-field="creditHours" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">活动描述</text>
+        <textarea class="form-textarea" placeholder="请输入活动描述" value="{{formData.content}}" bindinput="onInput" data-field="content"></textarea>
+      </view>
+      <button class="submit-btn" bindtap="submitForm" loading="{{loading}}">{{isEdit ? '保存修改' : '发布'}}</button>
+    </scroll-view>
+  </view>
+</view>

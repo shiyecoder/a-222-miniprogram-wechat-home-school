@@ -1,0 +1,166 @@
+/* pages/student/course/index.wxss */
+
+.course-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 30rpx;
+}
+
+.tab-item.active {
+  background: #1a5fb4;
+  color: #fff;
+  font-weight: 500;
+}
+
+.course-list {
+  padding: 20rpx 30rpx;
+}
+
+.course-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.course-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.course-type {
+  font-size: 24rpx;
+  color: #1a5fb4;
+  background: #e8f4fd;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.course-info {
+  display: flex;
+  gap: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.course-teacher {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.course-action {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.select-btn {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.select-btn.selected {
+  background: #ccc;
+}
+
+.select-btn::after {
+  border: none;
+}
+
+.course-status {
+  font-size: 24rpx;
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.course-meta {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.drop-btn {
+  background: #fff;
+  color: #e74c3c;
+  border: 2rpx solid #e74c3c;
+  border-radius: 40rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+}
+
+.drop-btn::after {
+  border: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 150rpx 0;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

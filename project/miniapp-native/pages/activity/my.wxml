@@ -1,0 +1,49 @@
+<!-- pages/activity/my.wxml -->
+<view class="my-activity-container">
+  <!-- Tab栏 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list" wx:if="{{activityList.length > 0}}">
+    <view class="activity-item" wx:for="{{activityList}}" wx:key="id" bindtap="goDetail" data-item="{{item}}">
+      <view class="activity-cover" wx:if="{{!item.coverImage}}">
+        <text class="cover-placeholder">📅</text>
+      </view>
+      <image wx:else src="{{item.coverImage}}" mode="aspectFill" class="activity-cover"></image>
+      <view class="activity-content">
+        <text class="activity-type">{{item.typeName}}</text>
+        <text class="activity-title">{{item.title}}</text>
+        <view class="activity-info">
+          <text>📅 {{item.shortDate}}</text>
+          <text wx:if="{{item.creditHours > 0}}">+{{item.creditHours}}学时</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无活动</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && activityList.length > 0}}">没有更多了</view>
+</view>
+
+
+
+
+
+
+

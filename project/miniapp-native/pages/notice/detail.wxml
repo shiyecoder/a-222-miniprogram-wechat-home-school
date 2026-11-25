@@ -1,0 +1,31 @@
+<!-- pages/notice/detail.wxml -->
+<view class="detail-container" wx:if="{{notice}}">
+  <view class="notice-header">
+    <view class="notice-tag tag-type-{{notice.noticeType}}">{{notice.typeName}}</view>
+    <text class="notice-time">{{notice.dateStr}}</text>
+  </view>
+  
+  <text class="notice-title">{{notice.title}}</text>
+  
+  <view class="notice-meta" wx:if="{{notice.publisherName}}">
+    <text>发布人: {{notice.publisherName}}</text>
+  </view>
+  
+  <view class="divider"></view>
+  
+  <view class="notice-content">
+    <text>{{notice.content}}</text>
+  </view>
+</view>
+
+<view class="loading-container" wx:else>
+  <text>加载中...</text>
+</view>
+
+
+
+
+
+
+
+

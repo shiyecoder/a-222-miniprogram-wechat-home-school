@@ -1,0 +1,76 @@
+<!-- pages/leave/index.wxml -->
+<view class="leave-container">
+  <!-- 申请按钮 -->
+  <view class="apply-btn" bindtap="showApplyForm">
+    <text>+ 申请请假</text>
+  </view>
+
+  <!-- 请假记录 -->
+  <view class="leave-list" wx:if="{{leaveList.length > 0}}">
+    <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+      <view class="leave-header">
+        <text class="leave-type">{{item.typeName}}</text>
+        <text class="leave-status status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="leave-date">
+        <text>{{item.startDateStr}} ~ {{item.endDateStr}}</text>
+      </view>
+      <view class="leave-reason">
+        <text>{{item.reason}}</text>
+      </view>
+      <view class="leave-action" wx:if="{{item.status === 0}}">
+        <text class="cancel-btn" bindtap="cancelLeave" data-id="{{item.id}}">取消申请</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无请假记录</text>
+  </view>
+
+  <!-- 申请表单弹窗 -->
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm"></view>
+  <view class="modal-content" wx:if="{{showForm}}">
+    <view class="modal-header">
+      <text class="modal-title">请假申请</text>
+      <text class="modal-close" bindtap="hideForm">×</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">请假类型</text>
+      <picker mode="selector" range="{{leaveTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">{{leaveTypes[typeIndex]}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">开始日期</text>
+      <picker mode="date" value="{{formData.startDate}}" bindchange="onStartDateChange">
+        <view class="picker-value">{{formData.startDate || '请选择'}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">结束日期</text>
+      <picker mode="date" value="{{formData.endDate}}" bindchange="onEndDateChange">
+        <view class="picker-value">{{formData.endDate || '请选择'}} ›</view>
+      </picker>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">请假事由</text>
+      <textarea class="form-textarea" placeholder="请输入请假事由" value="{{formData.reason}}" bindinput="onReasonInput"></textarea>
+    </view>
+    
+    <button class="submit-btn" bindtap="submitApply" loading="{{loading}}">提交申请</button>
+  </view>
+</view>
+
+
+
+
+
+
+
+

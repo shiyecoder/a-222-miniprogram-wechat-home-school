@@ -1,0 +1,121 @@
+<view class="warning-container">
+  <!-- 学生选择 -->
+  <view class="child-picker" wx:if="{{children.length > 1}}">
+    <picker mode="selector" range="{{children}}" range-key="realName" bindchange="onChildChange">
+      <view class="picker-btn">{{selectedChild.realName || '选择学生'}} ›</view>
+    </picker>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+
+  <block wx:elif="{{warningData}}">
+    <!-- 预警等级卡片 -->
+    <view class="warning-card level-{{warningData.warningLevel}}">
+      <view class="warning-level-icon">
+        <text wx:if="{{warningData.warningLevel === 0}}">✅</text>
+        <text wx:elif="{{warningData.warningLevel === 1}}">⚠️</text>
+        <text wx:elif="{{warningData.warningLevel === 2}}">🟠</text>
+        <text wx:else>🔴</text>
+      </view>
+      <view class="warning-level-text">
+        <text class="level-title">
+          {{warningData.warningLevel === 0 ? '状态正常' : warningData.warningLevel === 1 ? '黄色预警' : warningData.warningLevel === 2 ? '橙色预警' : '红色预警'}}
+        </text>
+        <text class="level-desc" wx:if="{{warningData.warningLevel === 0}}">学业状况良好，请继续保持</text>
+        <text class="level-desc" wx:elif="{{warningData.warningLevel === 1}}">存在轻微风险，建议关注</text>
+        <text class="level-desc" wx:elif="{{warningData.warningLevel === 2}}">存在较大风险，需要重点关注</text>
+        <text class="level-desc" wx:else>存在严重留级风险，请立即关注</text>
+      </view>
+    </view>
+
+    <!-- 预警原因 -->
+    <view class="section" wx:if="{{warningData.warningReasons.length > 0}}">
+      <view class="section-title">预警原因</view>
+      <view class="reason-list">
+        <view class="reason-item" wx:for="{{warningData.warningReasons}}" wx:key="index">
+          <text class="reason-dot">•</text>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 学业概况 -->
+    <view class="section">
+      <view class="section-title">学业概况</view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{warningData.totalCourses}}</text>
+          <text class="stat-label">总课程数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value fail" wx:if="{{warningData.failedCount > 0}}">{{warningData.failedCount}}</text>
+          <text class="stat-value" wx:else>{{warningData.failedCount}}</text>
+          <text class="stat-label">不及格</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{warningData.avgGpa}}</text>
+          <text class="stat-label">平均绩点</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 考勤概况 -->
+    <view class="section" wx:if="{{absentStats}}">
+      <view class="section-title">考勤概况</view>
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{absentStats.total}}</text>
+          <text class="stat-label">总记录</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{absentStats.normalCount}}</text>
+          <text class="stat-label">正常出勤</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value fail" wx:if="{{absentStats.absentCount > 0}}">{{absentStats.absentCount}}</text>
+          <text class="stat-value" wx:else>0</text>
+          <text class="stat-label">旷课次数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{absentStats.lateCount}}</text>
+          <text class="stat-label">迟到次数</text>
+        </view>
+      </view>
+      <view class="rate-bar">
+        <view class="rate-item">
+          <text class="rate-label">出勤率</text>
+          <view class="progress-bar">
+            <view class="progress-fill good" style="width: {{absentStats.attendanceRate}}%"></view>
+          </view>
+          <text class="rate-value">{{absentStats.attendanceRate}}%</text>
+        </view>
+        <view class="rate-item">
+          <text class="rate-label">旷课率</text>
+          <view class="progress-bar">
+            <view class="progress-fill {{absentStats.absentRate > 15 ? 'bad' : 'normal'}}" style="width: {{absentStats.absentRate}}%"></view>
+          </view>
+          <text class="rate-value">{{absentStats.absentRate}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 不及格科目列表 -->
+    <view class="section" wx:if="{{warningData.failedScores.length > 0}}">
+      <view class="section-title">不及格科目</view>
+      <view class="failed-list">
+        <view class="failed-item" wx:for="{{warningData.failedScores}}" wx:key="id">
+          <view class="failed-info">
+            <text class="failed-course">{{item.courseName || '课程'}}</text>
+            <text class="failed-semester">{{item.semester}}</text>
+          </view>
+          <text class="failed-score">{{item.totalScore}}分</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty-state" wx:elif="{{!loading && !warningData}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无数据</text>
+  </view>
+</view>

@@ -1,0 +1,74 @@
+<view class="attendance-container">
+  <view class="child-picker" wx:if="{{children.length > 0}}">
+    <picker mode="selector" range="{{children}}" range-key="realName" bindchange="onChildChange">
+      <view class="picker-content">
+        <text class="picker-label">当前学生</text>
+        <text class="picker-value">{{selectedChild.realName || '请选择'}} ›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 出勤率/旷课率 -->
+  <view class="rate-card" wx:if="{{stats.total > 0}}">
+    <view class="rate-item">
+      <view class="rate-circle good">
+        <text class="rate-num">{{stats.attendanceRate}}</text>
+        <text class="rate-unit">%</text>
+      </view>
+      <text class="rate-name">出勤率</text>
+    </view>
+    <view class="rate-item">
+      <view class="rate-circle {{stats.absentRate > 15 ? 'bad' : 'normal'}}">
+        <text class="rate-num">{{stats.absentRate}}</text>
+        <text class="rate-unit">%</text>
+      </view>
+      <text class="rate-name">旷课率</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-value">{{stats.total}}</text>
+      <text class="stats-label">总记录</text>
+    </view>
+    <view class="stats-item normal">
+      <text class="stats-value">{{stats.normal}}</text>
+      <text class="stats-label">出勤</text>
+    </view>
+    <view class="stats-item late">
+      <text class="stats-value">{{stats.late}}</text>
+      <text class="stats-label">迟到</text>
+    </view>
+    <view class="stats-item absent">
+      <text class="stats-value">{{stats.absent}}</text>
+      <text class="stats-label">旷课</text>
+    </view>
+    <view class="stats-item leave-stat">
+      <text class="stats-value">{{stats.leave}}</text>
+      <text class="stats-label">请假</text>
+    </view>
+  </view>
+
+  <view class="attendance-list" wx:if="{{attendanceList.length > 0}}">
+    <view class="attendance-item" wx:for="{{attendanceList}}" wx:key="id">
+      <view class="item-left">
+        <text class="course-name">{{item.courseName || '未知课程'}}</text>
+        <text class="item-date">{{item.date}}</text>
+      </view>
+      <text class="item-status status-{{item.status}}">{{item.statusName}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading && children.length > 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无考勤记录</text>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading && children.length === 0}}">
+    <text class="empty-icon">👨‍👩‍👧</text>
+    <text class="empty-text">暂未绑定学生</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

@@ -1,0 +1,67 @@
+<!-- pages/login/index.wxml -->
+<view class="login-container">
+  <!-- 头部 -->
+  <view class="login-header">
+    <view class="logo-wrapper">
+      <text class="logo-icon">🎓</text>
+    </view>
+    <text class="app-title">家校社管理系统</text>
+    <text class="app-subtitle">高校学生综合服务平台</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="form-card">
+      <view class="form-item">
+        <text class="form-icon">👤</text>
+        <input 
+          class="form-input"
+          placeholder="请输入用户名"
+          value="{{username}}"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <view class="form-item">
+        <text class="form-icon">🔒</text>
+        <input 
+          class="form-input"
+          type="password"
+          placeholder="请输入密码"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <view class="form-options">
+        <view class="remember-me" bindtap="toggleRememberMe">
+          <view class="checkbox {{rememberMe ? 'checked' : ''}}">
+            <text wx:if="{{rememberMe}}">✓</text>
+          </view>
+          <text>记住密码</text>
+        </view>
+        <text class="forgot-pwd" bindtap="forgotPassword">忘记密码？</text>
+      </view>
+
+      <button class="login-btn" bindtap="handleLogin" loading="{{loading}}">
+        登录
+      </button>
+
+      <view class="register-link" bindtap="goRegister">
+        <text>还没有账号？立即注册</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-footer">
+    <text class="footer-text">© 2024 家校社管理系统</text>
+  </view>
+</view>
+
+
+
+
+
+
+
+

@@ -1,0 +1,97 @@
+<!-- pages/mine/index.wxml -->
+<view class="mine-container">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <view class="user-info-wrapper">
+      <view class="user-avatar" wx:if="{{!avatarUrl}}">
+        <text class="avatar-text">{{userInfo.avatarText || '用'}}</text>
+      </view>
+      <image class="user-avatar-img" wx:else src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.realName || '未登录'}}</text>
+        <text class="user-role">{{userInfo.roleName || '学生'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 邀请码 - 仅学生显示 -->
+  <view class="invite-card" wx:if="{{userInfo.userType === 1 && userInfo.inviteCode}}" bindtap="copyInviteCode">
+    <view class="invite-left">
+      <text class="invite-label">我的邀请码</text>
+      <text class="invite-desc">分享给家长注册时绑定</text>
+    </view>
+    <view class="invite-right">
+      <text class="invite-code">{{userInfo.inviteCode}}</text>
+      <text class="invite-copy">点击复制</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 - 仅学生显示 -->
+  <view class="stat-card" wx:if="{{showStats}}">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.activityCount || 0}}</text>
+      <text class="stat-label">参与活动</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.creditHours || 0}}</text>
+      <text class="stat-label">累计学时</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.noticeCount || 0}}</text>
+      <text class="stat-label">收到通知</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 - 根据角色动态显示 -->
+  <view class="menu-card" wx:if="{{serviceMenus.length > 0}}">
+    <view class="menu-card-title">我的服务</view>
+    <view 
+      class="menu-item" 
+      wx:for="{{serviceMenus}}" 
+      wx:key="title"
+      data-path="{{item.path}}"
+      bindtap="handleMenuTap"
+    >
+      <view class="menu-icon-wrapper {{item.color}}">
+        <text class="menu-icon">{{item.icon}}</text>
+      </view>
+      <view class="menu-content">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 设置菜单 -->
+  <view class="menu-card">
+    <view class="menu-card-title">设置</view>
+    <view class="menu-item" bindtap="goProfile">
+      <view class="menu-icon-wrapper purple">
+        <text class="menu-icon">👤</text>
+      </view>
+      <view class="menu-content">
+        <text class="menu-title">个人资料</text>
+        <text class="menu-desc">修改个人信息</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goSetting">
+      <view class="menu-icon-wrapper blue">
+        <text class="menu-icon">⚙️</text>
+      </view>
+      <view class="menu-content">
+        <text class="menu-title">系统设置</text>
+        <text class="menu-desc">账号安全、通知设置</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <view class="logout-btn" bindtap="handleLogout">
+      <text>退出登录</text>
+    </view>
+  </view>
+</view>

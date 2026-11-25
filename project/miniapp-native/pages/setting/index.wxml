@@ -1,0 +1,57 @@
+<!-- pages/setting/index.wxml -->
+<view class="setting-container">
+  <view class="setting-group">
+    <view class="setting-item" bindtap="showChangePassword">
+      <text class="setting-icon">🔐</text>
+      <text class="setting-title">修改密码</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="setting-group">
+    <view class="setting-item" bindtap="clearCache">
+      <text class="setting-icon">🗑️</text>
+      <text class="setting-title">清除缓存</text>
+      <text class="setting-arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="showAbout">
+      <text class="setting-icon">ℹ️</text>
+      <text class="setting-title">关于我们</text>
+      <text class="setting-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask" wx:if="{{showPasswordModal}}" bindtap="hideModal"></view>
+  <view class="modal-content" wx:if="{{showPasswordModal}}">
+    <view class="modal-header">
+      <text class="modal-title">修改密码</text>
+      <text class="modal-close" bindtap="hideModal">×</text>
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">原密码</text>
+      <input class="form-input" type="password" placeholder="请输入原密码" value="{{passwordForm.oldPassword}}" bindinput="onOldPasswordInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">新密码</text>
+      <input class="form-input" type="password" placeholder="请输入新密码" value="{{passwordForm.newPassword}}" bindinput="onNewPasswordInput" />
+    </view>
+    
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input class="form-input" type="password" placeholder="请再次输入新密码" value="{{passwordForm.confirmPassword}}" bindinput="onConfirmPasswordInput" />
+    </view>
+    
+    <button class="submit-btn" bindtap="submitPassword" loading="{{loading}}">确认修改</button>
+  </view>
+</view>
+
+
+
+
+
+
+
+

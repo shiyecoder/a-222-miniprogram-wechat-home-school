@@ -1,0 +1,140 @@
+.register-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a5fb4 0%, #0d3b7a 100%);
+  padding: 0 40rpx 60rpx;
+}
+
+.register-header {
+  padding-top: 100rpx;
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.app-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 16rpx;
+}
+
+.app-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.register-form {
+  margin-top: 20rpx;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.15);
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.input-wrapper {
+  background: #f5f7fa;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  flex: 1;
+  height: 100%;
+  font-size: 28rpx;
+}
+
+.form-hint {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+  padding-left: 4rpx;
+}
+
+.type-selector {
+  display: flex;
+  gap: 20rpx;
+}
+
+.type-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  background: #f5f7fa;
+  border-radius: 16rpx;
+  border: 3rpx solid transparent;
+  font-size: 26rpx;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.type-option.active {
+  background: #e8f4fd;
+  border-color: #1a5fb4;
+  color: #1a5fb4;
+  font-weight: 500;
+}
+
+.type-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.picker-value {
+  background: #f5f7fa;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.register-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  border-radius: 48rpx;
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 500;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 30rpx 0 0;
+}
+
+.register-btn::after {
+  border: none;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 40rpx;
+}
+
+.login-link text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.85);
+}

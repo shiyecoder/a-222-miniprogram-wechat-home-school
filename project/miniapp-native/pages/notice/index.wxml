@@ -1,0 +1,30 @@
+<!-- pages/notice/index.wxml -->
+<view class="notice-container">
+  <view class="notice-list" wx:if="{{noticeList.length > 0}}">
+    <view class="notice-item {{item.topFlag ? 'top' : ''}}" wx:for="{{noticeList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="notice-header">
+        <view class="notice-tag tag-type-{{item.noticeType}}">{{item.typeName}}</view>
+        <view class="notice-time">
+          <text>🕐</text>
+          <text>{{item.dateStr}}</text>
+        </view>
+      </view>
+      <text class="notice-title">{{item.title}}</text>
+      <text class="notice-summary">{{item.content}}</text>
+      <view class="notice-footer">
+        <view class="read-more">
+          <text>查看详情</text>
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无通知</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && noticeList.length > 0}}">— 没有更多了 —</view>
+</view>

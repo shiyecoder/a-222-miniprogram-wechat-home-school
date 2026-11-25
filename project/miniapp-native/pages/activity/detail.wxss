@@ -1,0 +1,274 @@
+/* pages/activity/detail.wxss */
+
+.detail-container {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding-bottom: 140rpx;
+}
+
+.cover-image {
+  width: 100%;
+  height: 400rpx;
+}
+
+.cover-placeholder-wrap {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-placeholder-icon {
+  font-size: 100rpx;
+  opacity: 0.8;
+  margin-bottom: 20rpx;
+}
+
+.cover-placeholder-text {
+  font-size: 32rpx;
+  color: #fff;
+  opacity: 0.9;
+  padding: 0 40rpx;
+  text-align: center;
+}
+
+.info-card, .content-card {
+  background: #fff;
+  margin: 20rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.activity-type {
+  font-size: 24rpx;
+  color: #1a5fb4;
+  background: #e8f4fd;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.activity-status {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.status-0 { background: #f5f5f5; color: #999; }
+.status-1 { background: #e8f8f0; color: #27ae60; }
+.status-2 { background: #fff3e8; color: #e67e22; }
+.status-3 { background: #f5f5f5; color: #999; }
+
+.activity-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.info-list {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.info-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  width: 160rpx;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.info-value.credit {
+  color: #1a5fb4;
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.content-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+}
+
+.action-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.action-btn.disabled {
+  background: #f5f5f5;
+  color: #999;
+}
+
+/* 操作按钮组（扫码签到+手动输入并排） */
+.action-btn-group {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn-group .action-btn {
+  flex: 1;
+}
+
+.action-btn.secondary {
+  background: #f0f5ff;
+  color: #1a5fb4;
+  border: 2rpx solid #1a5fb4;
+}
+
+/* 手动输入签到码弹窗 */
+.code-input-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-input-box {
+  width: 600rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.code-input-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 40rpx;
+}
+
+.code-input-field {
+  width: 100%;
+  height: 88rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2rpx;
+  box-sizing: border-box;
+}
+
+.code-input-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  width: 100%;
+}
+
+.code-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.code-btn::after {
+  border: none;
+}
+
+.code-btn.cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.code-btn.confirm {
+  background: linear-gradient(135deg, #1a5fb4 0%, #2980d9 100%);
+  color: #fff;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #999;
+}
+
+
+
+
+
+
+

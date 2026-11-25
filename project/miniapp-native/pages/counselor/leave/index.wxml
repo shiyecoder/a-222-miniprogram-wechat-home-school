@@ -1,0 +1,54 @@
+<view class="leave-container">
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === index ? 'active' : ''}}" 
+      wx:for="{{tabs}}" 
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="flow-tip" wx:if="{{currentTab === 0}}">
+    <text>以下请假已经家长同意，等待您审批</text>
+  </view>
+
+  <view class="leave-list" wx:if="{{leaveList.length > 0}}">
+    <view class="leave-item" wx:for="{{leaveList}}" wx:key="id">
+      <view class="leave-header">
+        <view class="student-info">
+          <text class="student-name">{{item.studentName || '学生'}}</text>
+          <text class="student-class">{{item.className || ''}}</text>
+        </view>
+        <text class="leave-status status-{{item.status}}">{{item.statusName}}</text>
+      </view>
+      <view class="leave-type">{{item.typeName}}</view>
+      <view class="leave-date">{{item.startDate}} - {{item.endDate}}</view>
+      <view class="leave-reason">{{item.reason}}</view>
+      <view class="leave-time">提交时间：{{item.createDate}}</view>
+
+      <view class="opinion-section" wx:if="{{item.parentOpinion}}">
+        <text class="opinion-label">家长意见：</text>
+        <text class="opinion-text">{{item.parentOpinion}}</text>
+      </view>
+      <view class="opinion-section" wx:if="{{item.counselorOpinion}}">
+        <text class="opinion-label">辅导员意见：</text>
+        <text class="opinion-text">{{item.counselorOpinion}}</text>
+      </view>
+      
+      <view class="leave-actions" wx:if="{{item.status === 1}}">
+        <button class="reject-btn" bindtap="reject" data-id="{{item.id}}">拒绝</button>
+        <button class="approve-btn" bindtap="approve" data-id="{{item.id}}">通过</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">{{currentTab === 0 ? '暂无待审批请假' : '暂无审批记录'}}</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+</view>

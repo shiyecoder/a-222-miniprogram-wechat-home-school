@@ -1,0 +1,41 @@
+<!-- pages/student/credit/index.wxml -->
+<view class="credit-container">
+  <!-- 汇总卡片 -->
+  <view class="summary-card">
+    <view class="summary-main">
+      <text class="summary-value">{{summary.totalHours}}</text>
+      <text class="summary-unit">学时</text>
+    </view>
+    <view class="summary-sub">
+      <text>累计参与 {{summary.activityCount}} 个活动</text>
+    </view>
+  </view>
+
+  <!-- 学时记录 -->
+  <view class="section-title">学时明细</view>
+  
+  <view class="credit-list" wx:if="{{creditList.length > 0}}">
+    <view class="credit-item" wx:for="{{creditList}}" wx:key="id">
+      <view class="credit-left">
+        <text class="credit-name">{{item.activityName || '活动学时'}}</text>
+        <view class="credit-meta">
+          <text class="credit-type">{{item.typeName}}</text>
+          <text class="credit-date">{{item.earnDate}}</text>
+        </view>
+      </view>
+      <view class="credit-right">
+        <text class="credit-hours">+{{item.creditHours}}</text>
+        <text class="credit-unit">学时</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading}}">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无学时记录</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading}}">加载中...</view>
+  <view class="no-more" wx:if="{{!hasMore && creditList.length > 0}}">没有更多了</view>
+</view>

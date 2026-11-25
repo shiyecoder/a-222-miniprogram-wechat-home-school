@@ -1,0 +1,128 @@
+<!-- pages/activity/detail.wxml -->
+<view class="detail-container" wx:if="{{activity}}">
+  <!-- 封面图 -->
+  <view class="cover-image cover-placeholder-wrap" wx:if="{{!activity.coverImage}}">
+    <text class="cover-placeholder-icon">📅</text>
+    <text class="cover-placeholder-text">{{activity.title}}</text>
+  </view>
+  <image wx:else src="{{activity.coverImage}}" mode="aspectFill" class="cover-image"></image>
+
+  <!-- 基本信息 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="activity-type">{{activity.typeName}}</text>
+      <text class="activity-status status-{{activity.status}}">{{activity.statusName}}</text>
+    </view>
+    <text class="activity-title">{{activity.title}}</text>
+    
+    <view class="info-list">
+      <view class="info-item">
+        <text class="info-icon">📅</text>
+        <text class="info-label">开始时间</text>
+        <text class="info-value">{{activity.startTimeStr}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">⏰</text>
+        <text class="info-label">结束时间</text>
+        <text class="info-value">{{activity.endTimeStr}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">📍</text>
+        <text class="info-label">活动地点</text>
+        <text class="info-value">{{activity.location || '待定'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-icon">👥</text>
+        <text class="info-label">报名人数</text>
+        <text class="info-value">{{activity.currentParticipants || 0}} / {{activity.maxParticipants || '不限'}}</text>
+      </view>
+      <view class="info-item" wx:if="{{activity.creditHours > 0}}">
+        <text class="info-icon">🎖️</text>
+        <text class="info-label">获得学时</text>
+        <text class="info-value credit">+{{activity.creditHours}} 学时</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动详情 -->
+  <view class="content-card">
+    <text class="card-title">活动详情</text>
+    <view class="content-text">
+      <text>{{activity.content || '暂无详情'}}</text>
+    </view>
+  </view>
+
+  <!-- 手动输入签到码弹窗 -->
+  <view class="code-input-mask" wx:if="{{showCodeInput}}" bindtap="cancelManualInput">
+    <view class="code-input-box" catchtap="">
+      <text class="code-input-title">手动输入签到码</text>
+      <input class="code-input-field" placeholder="请输入签到码" value="{{manualCode}}" bindinput="onCodeInput" focus="{{showCodeInput}}" />
+      <view class="code-input-btns">
+        <button class="code-btn cancel" bindtap="cancelManualInput">取消</button>
+        <button class="code-btn confirm" bindtap="submitManualCode" loading="{{loading}}">确认签到</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <!-- 未报名且可报名（已发布或进行中） -->
+    <button 
+      wx:if="{{!isSignedUp && (activity.status === 1 || activity.status === 2)}}" 
+      class="action-btn primary" 
+      bindtap="handleSignup"
+      loading="{{loading}}"
+    >
+      立即报名
+    </button>
+    
+    <!-- 已报名且活动进行中或已发布 -->
+    <block wx:if="{{isSignedUp && (activity.status === 1 || activity.status === 2)}}">
+      <view class="action-btn-group">
+        <button 
+          class="action-btn primary" 
+          bindtap="handleScanSign"
+          loading="{{loading}}"
+        >
+          扫码签到
+        </button>
+        <button 
+          class="action-btn secondary" 
+          bindtap="showManualInput"
+        >
+          手动输入
+        </button>
+      </view>
+      <button 
+        class="action-btn cancel" 
+        style="margin-top: 16rpx;"
+        bindtap="handleCancel"
+        loading="{{loading}}"
+      >
+        取消报名
+      </button>
+    </block>
+    
+    <!-- 活动已结束 -->
+    <button wx:if="{{activity.status === 3}}" class="action-btn disabled" disabled>
+      活动已结束
+    </button>
+    
+    <!-- 活动未开始（草稿） -->
+    <button wx:if="{{activity.status === 0}}" class="action-btn disabled" disabled>
+      报名未开始
+    </button>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-container" wx:else>
+  <text>加载中...</text>
+</view>
+
+
+
+
+
+
+
